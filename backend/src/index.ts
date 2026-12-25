@@ -288,9 +288,13 @@ app.use((req: Request, res: Response) => {
 });
 
 // =====================
-// START SERVER
+// START SERVER (local only; Vercel runs the exported Express app as serverless)
 // =====================
-app.listen(PORT, () => {
-  console.log(`🚀 IndusAI Backend running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV || "development"}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 IndusAI Backend running on port ${PORT}`);
+    console.log(`🌍 Environment: ${process.env.NODE_ENV || "development"}`);
+  });
+}
+
+export default app;
